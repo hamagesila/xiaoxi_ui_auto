@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(ls:*)",
+      "Bash(pytest:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(python -c:*)",
+      "Bash(HEADLESS=false timeout 300 pytest:*)",
+      "Skill(skill-creator)",
+      "Skill(skill-creator:*)",
+      "Bash(python:*)",
+      "Bash(tree:*)",
+      "Bash(dir:*)"
+    ]
+  }
+}
