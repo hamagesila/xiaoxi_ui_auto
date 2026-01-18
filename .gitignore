@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.serena/
+.claude/
+tmp/
+report/
+debug.png
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.log

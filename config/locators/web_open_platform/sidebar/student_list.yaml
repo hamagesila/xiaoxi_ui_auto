@@ -1,0 +1,134 @@
+# 预发布环境特定配置
+version: "1.0.0"
+
+locators:
+  # 预发布环境通常接近生产环境，但可能有一些额外的测试工具
+  form:
+    url: '/service/master/manage'
+    create_student:
+      prefer: "button.el-button.xiaoxi-Ui.el-button--primary.el-button--medium > span"
+      fallback:
+        - "div.jc > span > span > button.xiaoxi-Ui:nth-child(2) > span"
+        - "div.jc > span > span > button.xiaoxi-Ui.el-button--primary.el-button--medium > span"
+        - "//span[text()='新增学生']"
+    close:
+      prefer: ".addAgentStu-con h1 span svg use"
+      fallback:
+        - ".addAgentStu-con h1 span:nth-child(2) svg use"
+        - "use[href='#icon-cuo']"
+        - "//*[@class='addAgentStu-wrap']/div/h1/span[2] /*[local-name()='svg']/*[local-name()='use']"
+    There_is_a_plan:
+      prefer: "//div[@class='nav_text' and text()='需要留学方案']"
+      fallback:
+        - "//*[@class='nav_box']/div[1]/div"
+        - "[src='https://smallapp.ks3-cn-beijing.ksyuncs.com/front-end-picture-warehouse/xcx-picture/plan_img_default.png']"
+        - "[src='https://smallapp.ks3-cn-beijing.ksyuncs.com/front-end-picture-warehouse/xcx-picture/radio_default.png']"
+    No_solution:
+      prefer: "//div[@class='nav_text' and text()='直接申请']"
+      fallback:
+          - "//*[@class='nav_box']/div[2]/div"
+          - "//div[@class='nav_text' and text()='已有方案，提交留学申请']"
+          - "[src='https://smallapp.ks3-cn-beijing.ksyuncs.com/front-end-picture-warehouse/xcx-picture/application_img_succ.png']"
+    type_of_service:
+      prefer: "input[placeholder='请选择服务类型']"
+      fallback:
+          - ".addAgentStu-con input"
+          - ".addAgentStu-con input:first-of-type"
+          - "//*[@class='el-input el-input--medium el-input--suffix'] /input"
+    full_time_study_abroad:
+      prefer: ".el-select-dropdown.serviceSelect li.el-select-dropdown__item > span"
+      fallback:
+          - "div.el-select-dropdown.serviceSelect ul > li > span"
+          - "//div[contains(@class, 'el-select-dropdown') and contains(@class, 'serviceSelect')]//span"
+          - "//div[@class='el-select-dropdown el-popper serviceSelect']/div/div/ul/li/span"
+    student_name: "input[placeholder='请输入学生中文姓名']"
+    student_english_last_name: "input[placeholder='请输入姓 例如：Zhang']"
+    student_chinese_first_name: "input[placeholder='请输入名 例如：Xiaoming']"
+    student_birthday:
+      prefer: "input[placeholder='选择生日']"
+      fallback:
+          - ".addAgentStu-con .date-picker .xiaoxi-Ui.el-input.el-input--medium.el-input--suffix > input"
+          - "input[placeholder='选择生日']"
+          - "//input[@placeholder='选择生日']"
+    year:
+      prefer: "input[placeholder='请选择年']"
+      fallback:
+          - ".addAgentStu-con .dropdown .el-input.el-input--medium.el-input--suffix > input[placeholder='请选择年']"
+          - "input[placeholder='请选择年']"
+          - "//input[@placeholder='请选择年']"
+    select_year:
+        prefer: "body > div.el-select-dropdown.el-popper > div.el-scrollbar > div.el-select-dropdown__wrap.el-scrollbar__wrap > ul > li > span"
+        fallback:
+          - "//div[contains(@class,'el-select-dropdown__wrap')]//li[contains(@class,'el-select-dropdown__item')]/span[contains(text(),'年')]"
+          - "//div[contains(@class,'el-select-dropdown__wrap')]//li[contains(@class,'el-select-dropdown__item')]/span[substring(text(), string-length(text()), 1) = '年']"
+          - "/html/body/div[11]/div[1]/div[1]/ul/li/span"
+    month:
+        prefer: "input[placeholder='请选择月']"
+        fallback:
+          - ".addAgentStu-con .dropdown .el-input.el-input--medium.el-input--suffix > input[placeholder='请选择月']"
+          - "input[placeholder='请选择月']"
+          - "//input[@placeholder='请选择月']"
+    select_month:
+        prefer: "body > div:nth-child(14) > div.el-scrollbar > div.el-select-dropdown__wrap.el-scrollbar__wrap > ul > li > span"
+        fallback:
+          - "//div[contains(@class,'el-select-dropdown__wrap')]//li[contains(@class,'el-select-dropdown__item')]/span[contains(text(),'月')]"
+          - "//div[contains(@class,'el-select-dropdown__wrap')]//li[contains(@class,'el-select-dropdown__item')]/span[substring(text(), string-length(text()), 1) = '月']"
+          - "/html/body/div[11]/div[1]/div[1]/ul/li/span"
+    day:
+        prefer: "input[placeholder='请选择日']"
+        fallback:
+          - ".addAgentStu-con .dropdown .el-input.el-input--medium.el-input--suffix > input[placeholder='请选择日']"
+          - "input[placeholder='请选择日']"
+          - "//input[@placeholder='请选择日']"
+    select_day:
+      prefer: "body > div:nth-child(15) > div.el-scrollbar > div.el-select-dropdown__wrap.el-scrollbar__wrap > ul > li.el-select-dropdown__item > span"
+      fallback:
+        - "//div[contains(@class,'el-select-dropdown__wrap')]//li[contains(@class,'el-select-dropdown__item')]/span[contains(text(),'年')]"
+        - "//div[contains(@class,'el-select-dropdown__wrap')]//li[contains(@class,'el-select-dropdown__item')]/span[substring(text(), string-length(text()), 1) = '年']"
+        - "/html/body/div[11]/div[1]/div[1]/ul/li/span"
+
+    study_abroad_educational_stage:
+      prefer: "input[placeholder='请选择申请学段']"
+      fallback:
+          - "#app > div > div.main-container > section > div.app-container > div:nth-child(6) > div.el-dialog__wrapper.xi-dialog.addStu_dialog > div > div.el-dialog__body > div.newForm-con.spe > form > div > div:nth-child(3) > div > div > div > div.el-input.el-input--medium.el-input--suffix > input"
+          - "//input[@placeholder='请选择申请学段']"
+          - "//*[@id='app']/div/div[4]/section/div[2]/div[6]/div[1]/div/div[2]/div[3]/form/div/div[3]/div/div/div/div[1]/input"
+    select_phase_of_studying:
+      prefer: "body > div.el-select-dropdown.el-popper.xdSelect > div.el-scrollbar > div.el-select-dropdown__wrap.el-scrollbar__wrap > ul > li > span"
+      fallback:
+          - "/html/body/div[11]/div[1]/div[1]/ul/li/span"
+    foreign_country_for_overseas_study:
+      prefer: "input[placeholder='请选择申请国家']"
+      fallback:
+        - "#app > div > div.main-container > section > div.app-container > div:nth-child(6) > div.el-dialog__wrapper.xi-dialog.addStu_dialog > div > div.el-dialog__body > div.newForm-con.spe > form > div > div:nth-child(4) > div > div > div > div.el-input.el-input--medium.el-input--suffix > input"
+        - "//*[@id='app']/div/div[4]/section/div[2]/div[6]/div[1]/div/div[2]/div[3]/form/div/div[4]/div/div/div/div[2]/input"
+        - "//input[@placeholder='请选择申请国家']"
+    select_country_for_overseas_study:
+        prefer: "body > div.el-select-dropdown.el-popper.is-multiple.countrySelect > div.el-scrollbar > div.el-select-dropdown__wrap.el-scrollbar__wrap > ul > li> span"
+        fallback:
+            - "/html/body/div[12]/div[1]/div[1]/ul/li/span"
+    country_confirm_button:
+      prefer: "body > div.el-select-dropdown.el-popper.is-multiple.countrySelect > div.el-scrollbar > div.el-select-dropdown__wrap.el-scrollbar__wrap > ul > div.butBox > div > div.qd"
+      fallback:
+        - ""
+
+    country_cancel_button:
+        prefer: "body > div.el-select-dropdown.el-popper.is-multiple.countrySelect > div.el-scrollbar > div.el-select-dropdown__wrap.el-scrollbar__wrap > ul > div.butBox > div > div.qk"
+        fallback:
+          - ""
+
+    confirm_button:
+      prefer: "#app > div > div.main-container > section > div.app-container > div:nth-child(6) > div.el-dialog__wrapper.xi-dialog.addStu_dialog > div > div.el-dialog__footer > span > button.el-button.xiaoxi-Ui.el-button--primary.el-button--medium > span"
+      fallback:
+        - ".addAgentStu-con button.el-button.el-button--primary > span"
+        - "//div[@id='app']//div[contains(@class,'addAgentStu-con')]//footer/button[2]/span"
+        - "//*[@id='app']/div/div[4]/section/div[2]/div[6]/div[1]/div/footer/button[2]/span"
+    cancel_button:
+        prefer: ".addAgentStu-wrap footer > button.el-button.el-button--info > span"
+        fallback:
+          - ".addAgentStu-con footer > button.el-button.el-button--info > span"
+          - "//div[@id='app']//div[contains(@class,'addAgentStu-con')]//footer/button[1]/span"
+          - "//*[@id='app']/div/div[4]/section/div[2]/div[6]/div[1]/div/footer/button[1]/span"
+    toast: "#app > div > div.wrap > div.nav-container > ul.infos > li:nth-child(6) > span"
+
+

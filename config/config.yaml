@@ -1,0 +1,40 @@
+browser:
+  chrome:
+    headless: False
+    profile: "default"
+    timeout: 60
+  firefox:
+    headless: False
+    profile: "default"
+    timeout: 60
+  safari:
+    headless: True
+    profile: "default"
+    timeout: 60
+
+
+
+open_platform:
+  testing:
+      url: "https://test-open.xiaoxiedu.com"
+      logo: "https://open.platform.com/wp-content/uploads/2020/07/cropped-favicon-1.png"
+      admin:
+        username: "admin"
+        password: "password"
+      test_user:
+        # username规则是 xiaoxi11005932   xiaoxi   +  开放平台的memberId
+        username: "xiaoxi11005932"
+        # 密码是统一的xiaoxipassword
+        password: "xiaoxipassword"
+  uat:
+      url: "https://uat-open.xiaoxiedu.com"
+      logo: "https://open.platform.com/wp-content/uploads/2020/07/cropped-favicon-1.png"
+      admin:
+        username: "admin"
+        password: "password"
+      test_user:
+        # username规则是 xiaoxi11005932   xiaoxi   +  开放平台的memberId
+        # 密码是统一的xiaoxipassword
+        username: "xiaoxi163424"
+        password: "xiaoxipassword"
+

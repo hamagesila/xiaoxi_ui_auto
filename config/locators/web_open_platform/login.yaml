@@ -1,0 +1,18 @@
+# 基础配置 - 所有环境共享的选择器
+version: "1.0.0"
+
+locators:
+  # 登录相关选择器
+  form:
+    url: '/xiaoxiadmin'
+    username: 'input[placeholder="账号"]'
+    password: 'input[placeholder="密码"]'
+    submit:
+      prefer: '#app > div > form > div:nth-child(5) > div > button > span > span'
+      fallback:
+        - '//*[@id="app"]/div/form/div[3]/div/button'
+        - '//button[.//span[text()="登 录"]]/span/span'
+        - "#app > div > form > div:nth-child(5) > div > button > span >span"
+    success_toast: "#app > div > div.main-container > section > div > div:nth-child(1) > div.contractToset > div.el-dialog__wrapper.xi-dialog.dialog_renewal > div > div.el-dialog__body > div"
+    error_toast: "body > div.el-message.el-message--error.xiaoxi-Ui > p"
+

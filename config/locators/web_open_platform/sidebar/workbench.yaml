@@ -1,0 +1,59 @@
+# 生产环境特定配置
+version: "1.0.0"
+
+locators:
+  # 生产环境可能有更严格的选择器
+  form:
+    url: "/index"
+    contract_signing_and_closure:
+      prefer: "div.close_btn > svg > use"
+      fallback:
+        - "div.close_btn svg use"
+        - "//*[@id='app']//div[@class='close_btn']/*[local-name()='svg']/*[local-name()='use']"
+    sign_the_contract_immediately:
+      prefer:
+        "div.contractToset button > span"
+      fallback:
+        - "div.contractToset button > span:contains('立即签约')"
+        - "//div[contains(@class,'contractToset')]//button/span"
+        - "//div[contains(@class,'contractToset')]//button/span[text()='立即签约']"
+    my_student:
+      prefer: "#app > div > div.sidebar-container.has-logo > div > div.scrollbar-wrapper.school_scroll.el-scrollbar__wrap > div > ul > div:nth-child(9) > li > div"
+      fallback:
+        - "div.el-submenu__title > span:contains('我的学生')"
+        - "//div[@class='el-submenu__title']/span[text()='我的学生']"
+        - "//ul/div[8]//div[@class='el-submenu__title']/span"
+    student_list:
+      prefer: "a[href='/service/master/manage'] li span"
+      fallback:
+          - "//a[@href='/service/master/manage']//li[@class='el-menu-item']/span[text()='学生列表']"
+          - "//a[@href='/service/master/manage']//li[@class='el-menu-item']/span"
+          - "#app > div > div.sidebar-container.has-logo > div > div.scrollbar-wrapper.school_scroll.el-scrollbar__wrap > div > ul > div:nth-child(9) > li > ul > div:nth-child(1) > span > span > div > a > li > span"
+    application_list:
+      prefer: "//a[@href='/service/confirmSchool/index']//li[@class='el-menu-item']/span"
+      fallback:
+          - "a[href='/service/confirmSchool/index'] li span"
+          - "//a[@href='/service/confirmSchool/index']//li[@class='el-menu-item']/span[text()='申请列表']"
+          - "//a[@href='/service/confirmSchool/index']//li[@class='el-menu-item']/span"
+
+    resource_driven_signing:
+      prefer: "//a[@href='/service/promote/index']//li[@class='el-menu-item']/span"
+      fallback:
+        - "a[href='/service/promote/index'] li span"
+        - "//a[@href='/service/promote/index']//li[@class='el-menu-item']/span[text()='申请列表']"
+        - "//a[@href='/service/promote/index']//li[@class='el-menu-item']/span"
+
+    resource_plan:
+      prefer: "//a[@href='/service/program/index']//li[@class='el-menu-item']/span"
+      fallback:
+        - "a[href='/service/program/index'] li span"
+        - "//a[@href='/service/program/index']//li[@class='el-menu-item']/span[text()='申请列表']"
+        - "//a[@href='/service/program/index']//li[@class='el-menu-item']/span"
+
+    Language_assessment:
+      prefer: "//a[@href='/service/assessment/index']//li[@class='el-menu-item']/span"
+      fallback:
+        - "a[href='/service/assessment/index'] li span"
+        - "//a[@href='/service/assessment/index']//li[@class='el-menu-item']/span[text()='申请列表']"
+        - "//a[@href='/service/assessment/index']//li[@class='el-menu-item']/span"
+    success_toast: "//input[@placeholder='请输入学生编号']"
